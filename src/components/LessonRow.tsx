@@ -74,7 +74,7 @@ export const LessonRow = memo(function LessonRow({
     <li
       id={`lesson-${video.id}`}
       className={cn(
-        "group relative flex gap-3 rounded-2xl border p-3 transition-all duration-300 sm:gap-4 sm:p-4",
+        "group relative z-0 flex gap-3 rounded-2xl border p-3 transition-all duration-300 hover:z-20 focus-within:z-20 sm:gap-4 sm:p-4",
         highlighted
           ? "border-primary/60 bg-primary/[0.07] shadow-glow"
           : isNext
@@ -87,15 +87,34 @@ export const LessonRow = memo(function LessonRow({
         ref={checkRef}
         onClick={toggleComplete}
         aria-pressed={completed}
-        aria-label={completed ? `Mark “${title}” as not done` : `Mark “${title}” as done`}
+        title={completed ? 'Mark as not done' : 'Mark as complete'}
+        aria-label={completed ? `Mark “${title}” as not done` : `Mark “${title}” as complete`}
         className={cn(
-          "mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-all duration-300 active:scale-90",
+          "group/done relative mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold transition-all duration-300 active:scale-90",
           completed
             ? "border-emerald-500 bg-emerald-500 text-dark"
             : "border-white/15 text-neutral-400 hover:border-primary hover:text-primary"
         )}
       >
-        {completed ? <Check className="h-4 w-4" strokeWidth={3} /> : index + 1}
+        {completed ? (
+          <Check className="h-4 w-4" strokeWidth={3} />
+        ) : (
+          <>
+            <span className="text-[11px] leading-none transition-opacity duration-150 group-hover/done:opacity-0 group-focus-visible/done:opacity-0">
+              {index + 1}
+            </span>
+            <Check
+              className="absolute h-3.5 w-3.5 opacity-0 transition-opacity duration-150 group-hover/done:opacity-100 group-focus-visible/done:opacity-100"
+              strokeWidth={3}
+            />
+          </>
+        )}
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute bottom-full left-0 z-30 mb-2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1.5 text-xs font-semibold normal-case tracking-normal text-dark opacity-0 shadow-lg transition-opacity duration-150 group-hover/done:opacity-100 group-focus-visible/done:opacity-100"
+        >
+          {completed ? "Completed (click to undo)" : "Mark as complete"}
+        </span>
       </button>
 
       {thumb && (
