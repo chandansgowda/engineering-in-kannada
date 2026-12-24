@@ -1,0 +1,3 @@
+def add(a,b):
+"""return the result of a and b"
+return a+b:
