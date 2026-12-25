@@ -78,7 +78,8 @@ New courses and posts are picked up automatically by routes, search, sitemap and
 
 ## Brand and design
 
-- Colours: dark `#1A1A1A` background, gold `primary` `#FFD700`. Karnataka flag colours (`#FFD700`,
+- Colours: Card
+#242424 background, gold `primary` `#FFD700`. Karnataka flag colours (`#FFD700`,
   `#E8112D`) are used only for the map, hero chip and share image.
 - Fonts: Plus Jakarta Sans, with Noto Sans Kannada as the fallback for Kannada glyphs (`font-kannada` to force it).
 - Logo: change it only via `src/lib/brand.ts` / `public/images/logo.svg`; the favicon is injected into
